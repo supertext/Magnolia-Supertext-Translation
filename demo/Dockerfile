@@ -3,7 +3,7 @@
 #   docker build -f demo/Dockerfile -t supertext-magnolia-demo .
 # State (JCR repository, keys, logs) lives in /data (mount a volume). See docs/DEVELOPER.md -> Demo.
 
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 AS build
 WORKDIR /src
 # Module first (its dependencies are cached in their own layer).
 COPY pom.xml pom.xml
@@ -19,7 +19,7 @@ RUN version=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout
     && mvn -B -q -f demo/pom.xml package -Dsupertext.version="$version" \
     && mkdir -p /webapp && cd /webapp && jar xf /src/demo/target/ROOT.war
 
-FROM tomcat:11.0-jdk21-temurin
+FROM tomcat:11.0-jdk21-temurin@sha256:ca78484162e74bde0bd267ff8d8f74f00fbfbabcbfe797a8cbfb9fefa7953614
 RUN rm -rf /usr/local/tomcat/webapps/* \
     # Railway terminates TLS at its proxy: trust X-Forwarded-Proto/For.
     && sed -i 's#</Host>#  <Valve className="org.apache.catalina.valves.RemoteIpValve" remoteIpHeader="x-forwarded-for" protocolHeader="x-forwarded-proto" />\n      </Host>#' /usr/local/tomcat/conf/server.xml

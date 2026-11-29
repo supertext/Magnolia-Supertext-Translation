@@ -32,4 +32,5 @@ ENV PORT=8080 \
 
 # No VOLUME instruction: Railway rejects it and mounts its own volume at /data.
 EXPOSE 8080
+# nosemgrep: missing-user-entrypoint -- demo image only: the entrypoint prepares the Railway volume, which is owned by root
 ENTRYPOINT ["magnolia-entrypoint"]

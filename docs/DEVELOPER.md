@@ -125,7 +125,7 @@ Protocol: [Commando-Center-Supertext-Translation](https://github.com/Supertext/C
 
 ## Local development
 
-Java 21, Maven 3.9, Docker, Node 22+ (stand-in API, end-to-end checks, screenshots). Magnolia's artifacts come from `https://nexus.magnolia-cms.com/content/groups/public` (declared in the poms), some Vaadin add-ons from `https://maven.vaadin.com/vaadin-addons`.
+Java 21, Maven 3.9+ (the demo image builds with 3.10), Docker, Node 22+ (stand-in API, end-to-end checks, screenshots). Magnolia's artifacts come from `https://nexus.magnolia-cms.com/content/groups/public` (declared in the poms), some Vaadin add-ons from `https://maven.vaadin.com/vaadin-addons`.
 
 ```bash
 mvn install                                   # module (with the bundled SDK) + unit tests, into ~/.m2

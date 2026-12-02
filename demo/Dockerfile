@@ -3,7 +3,7 @@
 #   docker build -f demo/Dockerfile -t supertext-magnolia-demo .
 # State (JCR repository, keys, logs) lives in /data (mount a volume). See docs/DEVELOPER.md -> Demo.
 
-FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS build
+FROM maven:3.10-eclipse-temurin-26@sha256:69a6c37f0a91fca2c9d0cdd684c9c0ea7b1bc00d4196749c24440b2e02ad163d AS build
 WORKDIR /src
 # Module first (its dependencies are cached in their own layer).
 COPY pom.xml pom.xml
@@ -19,7 +19,7 @@ RUN version=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout
     && mvn -B -q -f demo/pom.xml package -Dsupertext.version="$version" \
     && mkdir -p /webapp && cd /webapp && jar xf /src/demo/target/ROOT.war
 
-FROM tomcat:11.0-jdk21-temurin@sha256:ca78484162e74bde0bd267ff8d8f74f00fbfbabcbfe797a8cbfb9fefa7953614
+FROM tomcat:11.0-jdk21-temurin@sha256:109e95394b03e0cbbc7e05327ed9d162d4f86452ddaf039083b4ba68a6fcd89a
 RUN rm -rf /usr/local/tomcat/webapps/* \
     # Railway terminates TLS at its proxy: trust X-Forwarded-Proto/For.
     && sed -i 's#</Host>#  <Valve className="org.apache.catalina.valves.RemoteIpValve" remoteIpHeader="x-forwarded-for" protocolHeader="x-forwarded-proto" />\n      </Host>#' /usr/local/tomcat/conf/server.xml

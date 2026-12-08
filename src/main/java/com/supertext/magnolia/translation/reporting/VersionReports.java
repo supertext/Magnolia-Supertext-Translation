@@ -24,7 +24,7 @@ import com.supertext.magnolia.translation.internal.sdk.v1.ApiKeyCheck;
 import com.supertext.magnolia.translation.internal.sdk.v1.SupertextClient;
 
 /**
- * The module's side of the Supertext Commando Center (Commando-Center-Supertext-Translation → docs/DEVELOPER.md →
+ * The module's side of the Supertext Commando Center (PluginHealth-Supertext-Translation → docs/DEVELOPER.md →
  * <em>Report protocol</em>): version reports, the automatic API key check and the callback ping. The protocol is
  * Supertext Plugin Health's ({@link InstallationReporter}, {@link PingResponse}, bundled in lib/supertext-plugin-health)
  * with the SDK's {@link SupertextClient#checkApiKey()} as key check; this class gives it what the module knows and keeps

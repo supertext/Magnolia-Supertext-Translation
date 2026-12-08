@@ -18,7 +18,7 @@ trap 'rm -rf "$TMP"' EXIT
 if [ -n "${PLUGIN_HEALTH_DIR:-}" ]; then
     SRC="$PLUGIN_HEALTH_DIR"
 else
-    git clone --quiet https://github.com/Supertext/Commando-Center-Supertext-Translation "$TMP/center"
+    git clone --quiet https://github.com/Supertext/PluginHealth-Supertext-Translation "$TMP/center"
     git -C "$TMP/center" checkout --quiet "$REF"
     SRC="$TMP/center"
 fi
@@ -43,11 +43,11 @@ printf '%s\n' "$VERSION" > "$DEST/VERSION"
 cat > "$DEST/README.md" <<EOT
 # Supertext Plugin Health (bundled copy)
 
-Java part of [Supertext Plugin Health](https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health),
+Java part of [Supertext Plugin Health](https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health),
 version $VERSION, commit \`$COMMIT\`, package \`com.supertext.magnolia.translation.internal.pluginhealth\` instead of \`com.supertext.pluginhealth\`.
 Compiled into the module's jar (see \`build-helper-maven-plugin\` in \`pom.xml\`).
 
-Don't edit these files: fix it in Commando-Center-Supertext-Translation/plugin-health, then run \`scripts/vendor-plugin-health.sh\`.
+Don't edit these files: fix it in PluginHealth-Supertext-Translation/plugin-health, then run \`scripts/vendor-plugin-health.sh\`.
 EOT
 if grep -rqE 'com\.supertext\.pluginhealth([^.A-Za-z]|$)' "$DEST/src"; then
     echo "vendor-plugin-health: unprefixed com.supertext.pluginhealth reference left in $DEST/src" >&2

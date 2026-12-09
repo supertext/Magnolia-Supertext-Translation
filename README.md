@@ -1,5 +1,7 @@
 # Supertext Translation for Magnolia
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17904/badge)](https://www.bestpractices.dev/projects/17904)
+
 Translate Magnolia pages into the other languages of their site with [Supertext](https://www.supertext.com) AI translation.
 
 ![Demo: an editor opens a page in Magnolia's page editor, clicks Translate with Supertext, ticks German (Switzerland), clicks Translate and switches the editor to the German version](docs/images/demo.gif)
@@ -106,3 +108,5 @@ MIT, see [LICENSE](LICENSE). © Supertext AG
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=magnolia): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -4,6 +4,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## Unreleased
 
+- Licensed under the MIT license (`LICENSE`).
 ### Changed
 
 - Tested with Magnolia 6.4.12-sp2 Community Edition (the demo now runs it; was 6.4.12-sp1). The module still compiles against 6.4.10, the oldest version it supports.

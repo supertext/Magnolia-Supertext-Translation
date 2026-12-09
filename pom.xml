@@ -17,6 +17,12 @@
   <name>Supertext Translation for Magnolia</name>
   <description>Translates Magnolia pages with Supertext AI.</description>
   <url>https://github.com/Supertext/Magnolia-Supertext-Translation</url>
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+    </license>
+  </licenses>
 
   <scm>
     <url>https://github.com/Supertext/Magnolia-Supertext-Translation</url>

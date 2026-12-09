@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## Unreleased
 
+### Changed
+
+- Tested with Magnolia 6.4.12-sp2 Community Edition (the demo now runs it; was 6.4.12-sp1). The module still compiles against 6.4.10, the oldest version it supports.
+
 ## 1.1.0 — 2026-11-26
 
 ### Added

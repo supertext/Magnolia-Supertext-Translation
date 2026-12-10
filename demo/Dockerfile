@@ -3,7 +3,7 @@
 #   docker build -f demo/Dockerfile -t supertext-magnolia-demo .
 # State (JCR repository, keys, logs) lives in /data (mount a volume). See docs/DEVELOPER.md -> Demo.
 
-FROM maven:3.10-eclipse-temurin-26@sha256:69a6c37f0a91fca2c9d0cdd684c9c0ea7b1bc00d4196749c24440b2e02ad163d AS build
+FROM maven:3-eclipse-temurin-27@sha256:6cf6dbf7adbc1b36134edad7a1f0f0b3c1b2426f0ad9d1816e8aced6cee814c8 AS build
 WORKDIR /src
 # Module first (its dependencies are cached in their own layer).
 COPY pom.xml pom.xml

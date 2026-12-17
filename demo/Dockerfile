@@ -19,7 +19,7 @@ RUN version=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout
     && mvn -B -q -f demo/pom.xml package -Dsupertext.version="$version" \
     && mkdir -p /webapp && cd /webapp && jar xf /src/demo/target/ROOT.war
 
-FROM tomcat:11.0-jdk21-temurin@sha256:109e95394b03e0cbbc7e05327ed9d162d4f86452ddaf039083b4ba68a6fcd89a
+FROM tomcat:11.0-jdk21-temurin@sha256:7f8a0c39c6f4d3c9105b186ca8e80866c8d83db58353d67c135c7bcfca35148d
 RUN rm -rf /usr/local/tomcat/webapps/* \
     # Railway terminates TLS at its proxy: trust X-Forwarded-Proto/For.
     && sed -i 's#</Host>#  <Valve className="org.apache.catalina.valves.RemoteIpValve" remoteIpHeader="x-forwarded-for" protocolHeader="x-forwarded-proto" />\n      </Host>#' /usr/local/tomcat/conf/server.xml

@@ -80,7 +80,7 @@ class VersionReportsTest {
         assertTrue(first.isSent());
         assertEquals("https://api.example.test/v1/features", requests.get(0).getUri().toString(), "key checked against the endpoint in effect");
         String body = reportBodies().get(0);
-        assertTrue(body.contains("\"plugin\":{\"name\":\"Magnolia-Supertext-Translation\",\"version\":\"0.2.0\"}"), body);
+        assertTrue(body.contains("\"plugin\":{\"name\":\"magnolia-supertext-translation\",\"version\":\"0.2.0\"}"), body);
         assertTrue(body.contains("\"system\":{\"name\":\"Magnolia\",\"version\":\"6.4.11\"}"), body);
         assertTrue(body.contains("\"site_url\":\"https://cms.example.ch\""), body);
         assertTrue(body.contains("\"callback\":{\"url\":\"https://cms.example.ch/.supertext/ping\"}"), body);
@@ -199,7 +199,7 @@ class VersionReportsTest {
     void ping() {
         PingResponse ok = VersionReports.ping("abcdefghijklmnop1234", true);
         assertEquals(200, ok.getStatus());
-        assertEquals("{\"ok\":true,\"plugin\":\"Magnolia-Supertext-Translation\",\"challenge\":\"abcdefghijklmnop1234\"}", ok.getBody());
+        assertEquals("{\"ok\":true,\"plugin\":\"magnolia-supertext-translation\",\"challenge\":\"abcdefghijklmnop1234\"}", ok.getBody());
         assertEquals("no-store", ok.getHeaders().get("Cache-Control"));
         assertEquals(400, VersionReports.ping("<script>", true).getStatus());
         assertEquals(404, VersionReports.ping("abcdefghijklmnop1234", false).getStatus());

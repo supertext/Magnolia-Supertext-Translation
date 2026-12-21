@@ -103,14 +103,14 @@ jobs:
           body=$(curl -sS -D "$headers" 'http://localhost:8080/.supertext/ping?challenge=ci-challenge-0123456789')
           echo "$body"
           grep -qF '"challenge":"ci-challenge-0123456789"' <<< "$body"
-          grep -qF '"plugin":"Magnolia-Supertext-Translation"' <<< "$body"
+          grep -qF '"plugin":"magnolia-supertext-translation"' <<< "$body"
           grep -qi '^cache-control: no-store' "$headers"
           code=$(curl -s -o /dev/null -w '%{http_code}' 'http://localhost:8080/.supertext/ping?challenge=bad')
           [ "$code" = "400" ]
           # The translation above reported the installation to the stand-in (in the background).
           for _ in $(seq 1 12); do
             reports=$(curl -sS http://localhost:8765/reports)
-            if grep -qF 'Magnolia-Supertext-Translation' <<< "$reports"; then break; fi
+            if grep -qF 'magnolia-supertext-translation' <<< "$reports"; then break; fi
             sleep 5
           done
           echo "$reports"

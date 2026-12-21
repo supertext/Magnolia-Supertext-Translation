@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Licensed under the MIT license (`LICENSE`).
 ### Changed
 
+- Version reports and the ping answer name the plugin by its slug, `magnolia-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Magnolia-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Tested with Magnolia 6.4.12-sp2 Community Edition (the demo now runs it; was 6.4.12-sp1). The module still compiles against 6.4.10, the oldest version it supports.
 
 ## 1.1.0 — 2026-11-26

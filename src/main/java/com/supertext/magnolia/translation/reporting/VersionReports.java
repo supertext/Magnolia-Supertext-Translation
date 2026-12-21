@@ -37,8 +37,11 @@ public class VersionReports {
 
     private static final Logger log = LoggerFactory.getLogger(VersionReports.class);
 
-    /** The GitHub repository name (the center reads the latest release from it). */
+    /** The GitHub repository name, for the User-Agent. */
     public static final String PLUGIN_NAME = "Magnolia-Supertext-Translation";
+
+    /** The plugin's slug in reports and the ping answer: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+    public static final String PLUGIN_SLUG = "magnolia-supertext-translation";
 
     /** The public ping route, below the webapp's context path. */
     public static final String PING_PATH = "/.supertext/ping";
@@ -105,7 +108,7 @@ public class VersionReports {
         InstallationReporter.Builder builder = InstallationReporter.builder()
                 .enabled(enabled)
                 .siteUrl(installation.siteUrl())
-                .plugin(PLUGIN_NAME, installation.pluginVersion())
+                .plugin(PLUGIN_SLUG, installation.pluginVersion())
                 .system("Magnolia", installation.magnoliaVersion())
                 .sdkVersion(SdkInfo.VERSION)
                 .callbackUrl(pingUrl(installation.siteUrl()))
@@ -204,7 +207,7 @@ public class VersionReports {
 
     /** The ping route's answer: 200 with the challenge, 400 for a bad challenge, 404 while reports are off. */
     public static PingResponse ping(String challenge, boolean enabled) {
-        return PingResponse.forChallenge(challenge, PLUGIN_NAME, enabled);
+        return PingResponse.forChallenge(challenge, PLUGIN_SLUG, enabled);
     }
 
     /** The absolute URL of the ping route for a site URL. */

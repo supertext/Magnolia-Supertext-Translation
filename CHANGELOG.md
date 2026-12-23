@@ -9,6 +9,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Version reports and the ping answer name the plugin by its slug, `magnolia-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Magnolia-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Tested with Magnolia 6.4.12-sp2 Community Edition (the demo now runs it; was 6.4.12-sp1). The module still compiles against 6.4.10, the oldest version it supports.
+- Tested with Magnolia 6.4.13 Community Edition (the demo now runs it; was 6.4.12-sp2).
+- Bundled Supertext SDK 0.7.0 → 0.8.3: HTML imports of translation files accept a link or image address that is exactly the source's (before, such a segment could come back as `invalid_markup`), and responses are read as bytes. No change to what the module sends.
+- Development: Playwright 1.66.0 → 1.66.1 (docs screenshots and end-to-end tests), Semgrep 1.189.0 → 1.190.0.
 
 ## 1.1.0 — 2026-11-26
 
